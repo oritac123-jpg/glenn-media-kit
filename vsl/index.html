@@ -53,21 +53,4 @@ a{color:#D9B872}a:hover{color:#F0D49A}
 <footer style="border-top: 1px solid #22324D; padding: 28px 32px; text-align: center; font-size: 14px; color: #8D99AB; display: flex; flex-direction: column; align-items: center; gap: 10px"><div>&copy; GO BEYOND Training Ltd.</div><div>glenn-cohen.com</div></footer>
 </div>
 
-<script>
-(function(){
-var V={
- a:["For leaders at the top, with millions on the line and no one to think it through with:","How to move the board, get your team to deliver, and decode what drives you and what blocks you, before it costs you."],
- b:["For founders and leaders on the edge of something much bigger, as the stakes rise:","How to turn intense ambition into disciplined execution, see your blind spots, and keep your judgement sharp as you scale."],
- c:["For CEOs whose team agrees in the room, and a week later the decision is back on their desk:","How to build a leadership team that delivers without you in the room, end the quiet resistance, and lead at your best under pressure."]};
-var k=null;
-try{var q=(location.search.match(/[?&]v=([abc])/)||[])[1]; if(q){k=q}}catch(e){}
-if(!k){try{k=localStorage.getItem('glennV')}catch(e){}}
-if(!V[k]){k=['a','b','c'][Math.floor(Math.random()*3)]}
-try{localStorage.setItem('glennV',k)}catch(e){}
-document.getElementById('hcall').textContent=V[k][0];
-document.getElementById('hhead').textContent=V[k][1];
-var as=document.querySelectorAll('a[href^="https://www.glenn-cohen.com/apply"]');
-for(var i=0;i<as.length;i++){as[i].href='https://www.glenn-cohen.com/apply?v='+k}
-})();
-
-</script></body></html>
+</body></html>
