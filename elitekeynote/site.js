@@ -6,9 +6,17 @@ s.addEventListener('click',()=>{if(v.muted){v.muted=false;v.loop=false;v.current
 const flip=()=>{v.paused?v.play().catch(()=>{}):v.pause()};v.addEventListener('click',flip);v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
 for(const e of['play','pause','volumechange','ended'])v.addEventListener(e,label);
 if(calm){v.autoplay=false;v.pause()}
+// The film opens with its music. Where the browser refuses sound before a visitor does anything, it starts silent and the music joins at the first click, tap or key.
+else{
+  const loud=()=>{v.muted=false;v.loop=false;v.currentTime=0;return v.play()};
+  const kinds=['click','touchend','keydown'],off=()=>kinds.forEach(k=>document.removeEventListener(k,wake,true));
+  const wake=e=>{if(!v.muted||s.contains(e.target))return off();if(e.target.closest&&e.target.closest('a,button'))return;if(v.getBoundingClientRect().bottom<120)return;
+    if(e.target===v){e.preventDefault();e.stopPropagation()}loud().then(off).catch(()=>{v.muted=true;v.loop=true;v.play().catch(()=>{})})};
+  loud().catch(()=>{v.muted=true;v.loop=true;v.play().catch(()=>{});kinds.forEach(k=>document.addEventListener(k,wake,true))});
+}
 label();
 let rested=false;
-new IntersectionObserver(([e])=>{if(calm||!v.muted)return;if(!e.isIntersecting&&!v.paused){rested=true;v.pause()}else if(e.isIntersecting&&rested){rested=false;v.play().catch(()=>{})}}).observe(v);
+new IntersectionObserver(([e])=>{if(calm)return;if(!e.isIntersecting&&!v.paused){rested=true;v.pause()}else if(e.isIntersecting&&rested){rested=false;v.play().catch(()=>{})}}).observe(v);
 }
 const shut=()=>{n.classList.remove('open');m.setAttribute('aria-expanded','false')};
 m.addEventListener('click',()=>m.setAttribute('aria-expanded',n.classList.toggle('open')));
