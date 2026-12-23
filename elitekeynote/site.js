@@ -91,7 +91,7 @@ const frame=()=>{
   img.style.clipPath=`circle(${open>0?Math.max(0,ring-Math.min(14,ring*.12))/z*cl(open*40):0}px at ${ex}px ${ey}px)`;
 };
 const go=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;go.disconnect();const t0=performance.now();
-  const run=t=>{p=cl((t-t0)/3600);frame();if(p<1)requestAnimationFrame(run)};requestAnimationFrame(run)},{threshold:.6});
+  const run=t=>{p=cl((t-t0-900)/3600);frame();if(p<1)requestAnimationFrame(run)};requestAnimationFrame(run)},{threshold:.85});
 go.observe(pin);
 new ResizeObserver(()=>{size();frame()}).observe(pin);
 img.addEventListener('load',frame);

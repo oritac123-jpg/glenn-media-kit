@@ -47,7 +47,9 @@
 .key{display:block;color:var(--gold);margin-bottom:.35em}
 #elite .list p{font-size:20px;line-height:1.45}
 /* the thousand dots and the eye: across the whole screen */
-.scene .pin{margin:0 calc(var(--side)*-1);height:min(52vw,calc(100svh - var(--h)))}
+.scene{--line-h:clamp(34px,4.3vw,84px)}
+.scene h2{font-size:min(var(--line-h),9svh);line-height:1.1;max-width:none;margin-bottom:clamp(20px,2.2vw,40px)}
+.scene .pin{margin:0 calc(var(--side)*-1);height:min(52vw,calc(100svh - var(--h) - var(--line-h)*1.1 - clamp(44px,5vw,92px)))}
 @media(max-aspect-ratio:13/10){.scene .pin{height:min(110vw,72svh)}}
 /* About: portrait, then his life in four plain rows */
 .split .say{font-size:clamp(20px,1.75vw,29px);line-height:1.5;color:#fff}
